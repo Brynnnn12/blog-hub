@@ -20,10 +20,18 @@
                         <x-dropdown align="right" width="48">
                             <x-slot name="trigger">
                                 <button
-                                    class="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-gray-500 bg-white hover:text-gray-700 focus:outline-none transition ease-in-out duration-150">
-                                    <div>{{ Auth::user()->name }}</div>
+                                    class="inline-flex items-center px-2 py-2 border border-transparent rounded-full text-sm leading-4 font-medium text-gray-500 bg-white hover:bg-gray-50 focus:outline-none transition ease-in-out duration-150">
+                                    @if (Auth::user()->imageUrl())
+                                        <img src="{{ Auth::user()->imageUrl() }}" alt="{{ Auth::user()->name }}"
+                                            class="w-8 h-8 rounded-full object-cover border-2 border-gray-200">
+                                    @else
+                                        <div
+                                            class="w-8 h-8 rounded-full bg-gradient-to-r from-blue-500 to-purple-600 flex items-center justify-center text-white font-semibold text-sm">
+                                            {{ strtoupper(substr(Auth::user()->name, 0, 1)) }}
+                                        </div>
+                                    @endif
 
-                                    <div class="ms-1">
+                                    <div class="ms-2">
                                         <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg"
                                             viewBox="0 0 20 20">
                                             <path fill-rule="evenodd"
@@ -35,6 +43,25 @@
                             </x-slot>
 
                             <x-slot name="content">
+                                <!-- User Info Header -->
+                                <div class="px-4 py-3 border-b border-gray-100">
+                                    <div class="flex items-center space-x-3">
+                                        @if (Auth::user()->imageUrl())
+                                            <img src="{{ Auth::user()->imageUrl() }}" alt="{{ Auth::user()->name }}"
+                                                class="w-10 h-10 rounded-full object-cover border-2 border-gray-200">
+                                        @else
+                                            <div
+                                                class="w-10 h-10 rounded-full bg-gradient-to-r from-blue-500 to-purple-600 flex items-center justify-center text-white font-semibold">
+                                                {{ strtoupper(substr(Auth::user()->name, 0, 1)) }}
+                                            </div>
+                                        @endif
+                                        <div>
+                                            <div class="font-medium text-gray-900">{{ Auth::user()->name }}</div>
+                                            <div class="text-sm text-gray-500">{{ '@' . Auth::user()->username }}</div>
+                                        </div>
+                                    </div>
+                                </div>
+
                                 <x-dropdown-link :href="route('profile.edit')">
                                     {{ __('Profile') }}
                                 </x-dropdown-link>
@@ -93,9 +120,20 @@
 
             <!-- Responsive Settings Options -->
             <div class="pt-4 pb-1 border-t border-gray-200">
-                <div class="px-4">
-                    <div class="font-medium text-base text-gray-800">{{ Auth::user()->name }}</div>
-                    <div class="font-medium text-sm text-gray-500">{{ Auth::user()->email }}</div>
+                <div class="px-4 flex items-center space-x-3">
+                    @if (Auth::user()->imageUrl())
+                        <img src="{{ Auth::user()->imageUrl() }}" alt="{{ Auth::user()->name }}"
+                            class="w-10 h-10 rounded-full object-cover border-2 border-gray-200">
+                    @else
+                        <div
+                            class="w-10 h-10 rounded-full bg-gradient-to-r from-blue-500 to-purple-600 flex items-center justify-center text-white font-semibold">
+                            {{ strtoupper(substr(Auth::user()->name, 0, 1)) }}
+                        </div>
+                    @endif
+                    <div>
+                        <div class="font-medium text-base text-gray-800">{{ Auth::user()->name }}</div>
+                        <div class="font-medium text-sm text-gray-500">{{ Auth::user()->email }}</div>
+                    </div>
                 </div>
 
                 <div class="mt-3 space-y-1">

@@ -7,3 +7,26 @@
         font-family: "Inter", system-ui, sans-serif;
     }
 }
+
+@layer components {
+    /* Custom SweetAlert Toast Styles */
+    .swal2-toast-small {
+        @apply !min-h-[60px] !max-w-[350px] !text-sm;
+    }
+
+    .swal2-toast-small .swal2-title {
+        @apply !text-sm !font-medium !mb-1;
+    }
+
+    .swal2-toast-small .swal2-content {
+        @apply !text-xs !m-0;
+    }
+
+    .swal2-toast-small .swal2-icon {
+        @apply !w-5 !h-5 !text-sm;
+    }
+
+    .swal2-toast-small .swal2-timer-progress-bar {
+        @apply !h-1;
+    }
+}

@@ -17,18 +17,12 @@ class PostController extends Controller
      */
     public function index()
     {
-        $user = auth()->user();
-
-        $query =  Post::with(['user', 'media'])
+        $posts = Post::with(['user', 'media'])
             ->where('published_at', '<=', now())
             ->withCount('claps')
-            ->latest();
-        if ($user) {
-            $ids = $user->following()->pluck('users.id');
-            $query->whereIn('user_id', $ids);
-        }
+            ->latest()
+            ->simplePaginate(5);
 
-        $posts = $query->simplePaginate(5);
         return view('post.index', [
             'posts' => $posts,
         ]);
@@ -40,7 +34,7 @@ class PostController extends Controller
     public function create()
     {
         $categories = Category::get();
-        
+
         return view('post.create', [
             'categories' => $categories,
         ]);
@@ -65,7 +59,7 @@ class PostController extends Controller
         $post->addMediaFromRequest('image')
             ->toMediaCollection();
 
-        return redirect()->route('dashboard');
+        return redirect()->route('dashboard')->with('success', 'Post berhasil dibuat!');
     }
 
     /**
@@ -110,7 +104,7 @@ class PostController extends Controller
                 ->toMediaCollection();
         }
 
-        return redirect()->route('myPosts');
+        return redirect()->route('myPosts')->with('success', 'Post berhasil diperbarui!');
     }
 
     /**
@@ -123,24 +117,17 @@ class PostController extends Controller
         }
         $post->delete();
 
-        return redirect()->route('dashboard');
+        return redirect()->route('dashboard')->with('success', 'Post berhasil dihapus!');
     }
 
     public function category(Category $category)
     {
-        $user = auth()->user();
-
-        $query = $category->posts()
+        $posts = $category->posts()
             ->where('published_at', '<=', now())
             ->with(['user', 'media'])
             ->withCount('claps')
-            ->latest();
-
-        if ($user) {
-            $ids = $user->following()->pluck('users.id');
-            $query->whereIn('user_id', $ids);
-        }
-        $posts = $query->simplePaginate(5);
+            ->latest()
+            ->simplePaginate(5);
 
         return view('post.index', [
             'posts' => $posts,

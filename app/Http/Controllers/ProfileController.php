@@ -28,7 +28,7 @@ class ProfileController extends Controller
     {
         $data = $request->validated();
         // $image = $data['image'] ?? null;
-        
+
         // if ($image) {
         //     $data['image'] = $image->store('avatars', 'public');
         // }
@@ -47,7 +47,7 @@ class ProfileController extends Controller
                 ->toMediaCollection('avatar');
         }
 
-        return Redirect::route('profile.edit')->with('status', 'profile-updated');
+        return Redirect::route('profile.edit')->with('success', 'Profil berhasil diperbarui!');
     }
 
     /**
@@ -68,6 +68,6 @@ class ProfileController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return Redirect::to('/');
+        return Redirect::to('/')->with('success', 'Akun berhasil dihapus!');
     }
 }
